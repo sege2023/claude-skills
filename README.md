@@ -13,6 +13,7 @@ claude-skills/
 │   ├── pr/                           stacked PRs from commits, promotion PRs (+ templates)
 │   ├── verify/                       runs scripts/verify.sh (+ template)
 │   ├── pbt/                          Hypothesis property tests (+ examples)
+│   ├── freeze-tests/                 spec, then independent tests locked before the code (money paths)
 │   ├── docs/                         module READMEs, ARCHITECTURE.md, ADRs (+ templates)
 │   └── python-contracts/             background rules, auto-loads on .py files
 └── repo-templates/                   copy into each repo's root
@@ -75,6 +76,8 @@ Then in each repo:
 | `/deep-review audit main..HEAD` | Review a branch by a fresh subagent |
 | `/trace learn a deposit webhook arriving twice` | Step-by-step flow, with predictions |
 | `/pbt` | Write property tests for the current change |
+| `/freeze-tests refund a deposit` | Numbered spec, tests by a separate agent, freeze commit, then the code |
+| `/freeze-tests check` | Confirm frozen tests were not changed and that they catch deliberate bugs |
 | `/docs engine/execution` | Create or update that module's README |
 | `/docs sync` | Report README drift across modules |
 | `/docs adr erc4337-vs-permit` | Write an ADR |
